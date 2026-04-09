@@ -1,0 +1,26 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="details-container">
+    <div>
+        <img src="{{ book.image.url }}" alt="{{ book.title }}">
+    </div>
+
+    <div class="details-content">
+        <h1>{{ book.title }}</h1>
+
+        <p><strong>Book ID:</strong> {{ book.pk }}</p>
+        <p><strong>Pages:</strong> {{ book.no_of_pages }}</p>
+
+        <div class="price">${{ book.price }}</div>
+
+        <p>{{ book.brief }}</p>
+
+        <a href="{% url 'index' %}" class="btn">Back To Books</a>
+        <a href="{% url 'edit' book.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'delete' book.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block title %}All Books{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1>Discover Our Books</h1>
+    <p>Browse all available books in the bookstore.</p>
+</div>
+
+{% if books %}
+<div class="grid">
+    {% for book in books %}
+    <div class="card">
+
+        {% if book.image %}
+        <img src="{{ book.image.url }}" alt="{{ book.title }}">
+    {% else %}
+        <img src="{% static 'images/question.png' %}" alt="No image available">
+    {% endif %}
+        <div class="card-content">
+            <h2>{{ book.title }}</h2>
+            <p>{{ book.brief|truncatewords:20 }}</p>
+            <div class="book-meta">
+                <span>📄 {{ book.no_of_pages }} Pages</span>
+                <span>💰 ${{ book.price }}</span>
+            </div>
+            <a href="{% url 'show' book.pk %}" class="btn">View Details</a>
+            <a href="{% url 'edit' book.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'delete' book.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📚</div>
+    <h2>No Books Yet!</h2>
+    <p>Your bookstore is empty. Start by adding your first book.</p>
+    <a href="{% url 'create' %}" class="btn">+ Add First Book</a>
+</div>
+{% endif %}
+
+{% endblock %}

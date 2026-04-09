@@ -1,0 +1,55 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Add New Book{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Add New Book</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Title</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <p class="error">{{ form.title.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Brief</label>
+            {{ form.brief }}
+            {% if form.brief.errors %}
+                <p class="error">{{ form.brief.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Image</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                <p class="error">{{ form.image.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Number of Pages</label>
+            {{ form.no_of_pages }}
+            {% if form.no_of_pages.errors %}
+                <p class="error">{{ form.no_of_pages.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            {{ form.price }}
+            {% if form.price.errors %}
+                <p class="error">{{ form.price.errors }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success">Add Book</button>
+        <a href="{% url 'index' %}" class="btn btn-danger">Cancel</a>
+    </form>
+</div>
+{% endblock %}
