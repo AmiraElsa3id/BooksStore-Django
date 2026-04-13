@@ -1,0 +1,74 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Edit {{ author.name }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Edit Author</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="error">{{ form.name.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <p class="error">{{ form.email.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.bio.id_for_label }}">Bio</label>
+            {{ form.bio }}
+            {% if form.bio.errors %}
+                <p class="error">{{ form.bio.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.gender.id_for_label }}">Gender</label>
+            {{ form.gender }}
+            {% if form.gender.errors %}
+                <p class="error">{{ form.gender.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Current Image</label>
+
+            {% if author.image %}
+                <img
+                    src="{{ author.image_url }}"
+                    alt="{{ author.name }}"
+                    style="width:120px; border-radius:10px; margin-bottom:10px; display:block;"
+                >
+            {% else %}
+                <p>No image uploaded.</p>
+            {% endif %}
+
+            <label for="{{ form.image.id_for_label }}">Change Image</label>
+            {{ form.image }}
+
+            {% if form.image.errors %}
+                <p class="error">{{ form.image.errors }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a href="{% url 'authors:show' author.id %}" class="btn btn-danger">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

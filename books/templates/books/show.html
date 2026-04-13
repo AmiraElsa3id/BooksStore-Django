@@ -4,23 +4,47 @@
 
 {% block content %}
 <div class="details-container">
-    <div>
-        <img src="{{ book.image.url }}" alt="{{ book.title }}">
+    <div class="book-image">
+        {% if book.image %}
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" class="img-fluid">
+        {% else %}
+            <img src="/static/images/question.png" alt="No image available" class="img-fluid">
+        {% endif %}
     </div>
 
     <div class="details-content">
         <h1>{{ book.title }}</h1>
 
-        <p><strong>Book ID:</strong> {{ book.pk }}</p>
-        <p><strong>Pages:</strong> {{ book.no_of_pages }}</p>
+        <div class="book-meta">
+            <p><strong>Book ID:</strong> {{ book.pk }}</p>
+            <p><strong>Pages:</strong> {{ book.no_of_pages }}</p>
+            <p><strong>Price:</strong> <span class="price">${{ book.price }}</span></p>
+        </div>
 
-        <div class="price">${{ book.price }}</div>
+        <div class="book-brief">
+            <p>{{ book.brief }}</p>
+        </div>
 
-        <p>{{ book.brief }}</p>
+        <!-- Authors Section - Fixed & Nicer -->
+        <div class="book-authors">
+            <strong>Authors:</strong>
+            {% if book.authors.exists %}
+                {% for author in book.authors.all %}
+                    <a href="{% url 'authors:show' author.pk %}" class="author-link">
+                        {{ author.name }}
+                    </a>
+                    {% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            {% else %}
+                <span class="text-muted">No authors assigned yet.</span>
+            {% endif %}
+        </div>
 
-        <a href="{% url 'index' %}" class="btn">Back To Books</a>
-        <a href="{% url 'edit' book.pk %}" class="btn btn-warning">Edit</a>
-        <a href="{% url 'delete' book.pk %}" class="btn btn-danger">Delete</a>
+        <div class="action-buttons mt-4">
+            <a href="{% url 'index' %}" class="btn btn-secondary">← Back to Books</a>
+            <a href="{% url 'edit' book.pk %}" class="btn btn-warning">Edit Book</a>
+            <a href="{% url 'delete' book.pk %}" class="btn btn-danger">Delete Book</a>
+        </div>
     </div>
 </div>
 {% endblock %}

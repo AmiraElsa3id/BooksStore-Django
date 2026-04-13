@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path ,re_path
+from django.urls import path ,re_path, include
 from django.views.static import serve
 from django.shortcuts import render
 
@@ -27,10 +27,26 @@ urlpatterns = [
     path('books/edit/<int:pk>', books_views.edit, name='edit'),
     path('books/delete/<int:pk>', books_views.delete, name='delete'),
 
+# Authors
+
+    # path('authors/', authors_views.index, name='authors.index'),
+    # path('authors/show/<int:pk>', authors_views.show, name='authors.show'),
+    # path('authors/create/', authors_views.create, name='authors.create'),
+    # path('authors/edit/<int:pk>', authors_views.edit, name='authors.edit'),
+    # path('authors/delete/<int:pk>', authors_views.delete, name='authors.delete'),
+    
+    path('authors/', include('authors.urls'),name='authors'),
     # Other Apps
-    path('about/', about_views.index, name='about.index'),
+
     path('contact/', contact_views.index, name='contact.index'),
-    path('authors/', authors_views.index, name='authors.index'),]
+    path('about/', about_views.index, name='about.index'),
+
+
+    # API
+
+    path('api/', include('books.api.urls_api')),
+    ]
+    # path('authors/', authors_views.index, name='authors.index'),]
 
 # ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

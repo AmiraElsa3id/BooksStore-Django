@@ -62,6 +62,8 @@ def create(request):
                 price=form.cleaned_data['price'],
             )
             book.save()
+            # form.save_m2m()
+            book.authors.set(form.cleaned_data['authors'])
             return redirect('index')
     else:
         form = BookForm()
@@ -80,6 +82,7 @@ def edit(request, pk):
             if form.cleaned_data['image']:  # only update if new image uploaded
                 book.image = form.cleaned_data['image']
             book.save()
+            book.authors.set(form.cleaned_data['authors'])
             return redirect('index')
     else:
         form = BookForm(initial={
@@ -87,6 +90,7 @@ def edit(request, pk):
             'brief': book.brief,
             'no_of_pages': book.no_of_pages,
             'price': book.price,
+            'authors': book.authors.all(),
         }, book_id=pk)
     return render(request, 'books/edit.html', {'form': form, 'book': book})
 

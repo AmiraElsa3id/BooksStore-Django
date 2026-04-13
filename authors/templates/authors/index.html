@@ -3,14 +3,60 @@
 {% block title %}Authors{% endblock %}
 
 {% block content %}
-<div class="static-box">
-    <h1>Meet Our Authors</h1>
+<div class="page-title">
+    <h1>All Authors</h1>
+    <p>Browse all available authors.</p>
+</div>
 
-    <p>
-        Welcome to the authors section. Here you can introduce your favorite
-        writers, show their achievements, add their photos, books, and short biographies.
-        
-        You can later connect this page with the authors application and display all authors dynamically.
-    </p>
+<div class="mb-3">
+    <a href="{% url 'authors:create' %}" class="btn btn-primary">
+        Add Author
+    </a>
+</div>
+
+<div class="grid">
+    {% for author in authors %}
+        <div class="card">
+            <div class="card-image">
+                <img src="{{ author.image_url }}" alt="{{ author.name }}">
+            </div>
+
+            <div class="card-content">
+                <h3>{{ author.name }}</h3>
+                <p>{{ author.email }}</p>
+                <p>
+                    <strong>Gender:</strong>
+                    {{ author.get_gender_display }}
+                </p>
+
+                {% if author.bio %}
+                    <p>
+                        {{ author.bio|truncatechars:100 }}
+                    </p>
+                {% endif %}
+
+                <div class="card-actions">
+                    <a href="{% url 'authors:show' author.id %}" class="btn btn-info">
+                        View
+                    </a>
+
+                    <a href="{% url 'authors:edit' author.id %}" class="btn btn-warning">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'authors:delete' author.id %}" class="btn btn-danger">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <p>No authors found.</p>
+            <a href="{% url 'authors:create' %}" class="btn btn-primary">
+                Create the first author
+            </a>
+        </div>
+    {% endfor %}
 </div>
 {% endblock %}

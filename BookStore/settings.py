@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-4fq68k5^i*vyz$azi0)w0ysy_lb@c5%!70-a^$jo%bi%#+w0(0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -31,6 +31,7 @@ ALLOWED_HOSTS = ['*']
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -41,6 +42,7 @@ INSTALLED_APPS = [
     'authors.apps.AuthorsConfig',
     'about.apps.AboutConfig',
     'contact.apps.ContactConfig',
+    'rest_framework',
 
 ]
 
@@ -141,3 +143,16 @@ import os
 MEDIA_URL = '/media/'
 # MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_ROOT =  BASE_DIR / "media"
+
+
+
+JAZZMIN_SETTINGS = {
+    "site_title": "BookStore Admin",
+    "site_header": "BookStore",
+    "site_brand":  "BookStore",
+    "welcome_sign": "Welcome to BookStore Admin",
+    "icons": {
+        "books.Book": "fas fa-book",
+        "authors.Author": "fas fa-user-edit",
+    },
+}
